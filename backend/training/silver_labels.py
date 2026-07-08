@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass
 from typing import Iterable, Literal, TypeVar
 
+from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
 
 from backend.app.core.config import Settings
@@ -82,10 +84,38 @@ class SimplificationPair:
 
 
 class SilverLabelGenerator:
-    """Generate silver references via OpenAI Responses API; keep them only in RAM."""
+    """Generate silver references through Groq's OpenAI-compatible Responses API.
+
+    Generated labels are kept only in RAM. The API key is read from the
+    GROQ_API_KEY environment variable (for example, from Kaggle Secrets).
+    """
 
     def __init__(self, settings: Settings, registry: ModelRegistry) -> None:
-        self.settings, self.client = settings, registry.openai()
+        del registry  # The Groq client is created directly; Azure/OpenAI registry is not used.
+        self.settings = settings
+
+        api_key = os.getenv("GROQ_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError(
+                "GROQ_API_KEY is missing. Add it to Kaggle Secrets and load it "
+                "into os.environ before running training."
+            )
+
+        self.client = OpenAI(
+            api_key=api_key,
+            base_url=os.getenv(
+                "GROQ_BASE_URL",
+                "https://api.groq.com/openai/v1",
+            ).strip().rstrip("/"),
+        )
+        self.silver_model = os.getenv(
+            "GROQ_MODEL",
+            "llama-3.3-70b-versatile",
+        ).strip()
+        self.judge_model = os.getenv(
+            "GROQ_JUDGE_MODEL",
+            self.silver_model,
+        ).strip()
 
     def simplification_pairs(self, rows: Iterable[dict[str, str]], limit: int, *, alternate: bool = False) -> list[SimplificationPair]:
         output, batch = [], []
@@ -170,7 +200,7 @@ class SilverLabelGenerator:
         )
         parsed = self._validated_response(
             SimplificationBatch,
-            model=self.settings.silver_label_model,
+            model=self.silver_model,
             instructions=(
                 "Create faithful plain-English legal/financial references. " + variation +
                 "Preserve all numbers, dates, conditions, exceptions, parties, obligations and negations. Return JSON only."
@@ -201,7 +231,7 @@ class SilverLabelGenerator:
         ]
         parsed = self._validated_response(
             SimplificationQualityBatch,
-            model=self.settings.judge_model,
+            model=self.judge_model,
             instructions=(
                 "Act as a strict legal-financial simplification reviewer. Check every amount, date, party, obligation, "
                 "condition, exception and negation. Semantic accuracy 5 means no material change or omission. "
@@ -225,7 +255,7 @@ class SilverLabelGenerator:
         ]
         parsed = self._validated_response(
             RiskLabelReviewBatch,
-            model=self.settings.judge_model,
+            model=self.judge_model,
             instructions=(
                 "Classify each contract clause into exactly one FinLingo++ consumer-risk class: Auto-Renewal, "
                 "Hidden Fee, Liability Waiver, Data Sharing, Penalty Clause, or Safe. Safe means none of the "
@@ -242,7 +272,7 @@ class SilverLabelGenerator:
         payload = [{"source_id": row["source_id"], "premise": row["text"]} for row in batch]
         parsed = self._validated_response(
             SyntheticNLIBatch,
-            model=self.settings.silver_label_model,
+            model=self.silver_model,
             instructions=(
                 "Generate controlled financial/legal NLI hypotheses. Per premise: one entailment, one neutral, one "
                 "contradiction. Contradictions must materially change amount, date, party, condition, exception, "
