@@ -1,0 +1,37 @@
+{
+  "validated_at": "2026-07-06",
+  "python_compile": "passed",
+  "pytest": {
+    "passed": 32,
+    "skipped": 1,
+    "skip_reason": "Opt-in target-environment S1-S7 test requires real credentials, trained adapters/endpoints, network access, pinned revisions, calibration, and a real document."
+  },
+  "frontend": {
+    "vite_version": "8.1.2",
+    "production_build": "passed",
+    "npm_audit_vulnerabilities": 0,
+    "clean_npm_ci": "passed"
+  },
+  "security": {
+    "credential_pattern_scan": "no embedded tokens or private keys detected",
+    "model_remote_code_default": false,
+    "edgar_remote_code_default": false
+  },
+  "research_integrity": {
+    "primary_faithfulness_premise": "retrieved_chunk",
+    "attribution_is_thresholded": true,
+    "final_evaluation_requires_human_adjudication": true,
+    "final_preflight_blocks_missing_prerequisites": true,
+    "achieved_research_metrics_included": false
+  },
+  "workflow": {
+    "single_entry_point": "python main.py research-run",
+    "phase_status_manifest": "reports/research_run_status.json",
+    "unaccepted_simplification_suppressed_by_default": true,
+    "s2_objective_description": "quality-weighted causal-LM loss using precomputed SARI/NLI signals"
+  },
+  "final_code_corrections_applied": true,
+  "python_tests": "32 passed, 1 skipped (live environment required)",
+  "frontend_build": "passed",
+  "achieved_research_metrics_included": false
+}

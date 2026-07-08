@@ -1,0 +1,32 @@
+version: "1.0"
+labels:
+  Auto-Renewal:
+    - renewal term
+    - automatic renewal
+    - notice period to terminate renewal
+    - evergreen
+  Hidden Fee:
+    - fees
+    - payment and fees
+    - minimum commitment
+    - price restrictions
+    - revenue/profit sharing
+  Liability Waiver:
+    - limitation of liability
+    - uncapped liability
+    - indemnification
+    - warranty duration
+    - covenant not to sue
+  Data Sharing:
+    - data privacy
+    - data security
+    - use of customer data
+    - personal information
+    - non-transferable license
+  Penalty Clause:
+    - termination fee
+    - liquidated damages
+    - default
+    - termination for convenience
+    - change of control
+safe_policy: "A Safe example is an explicitly negative CUAD answer/context or a manually reviewed clause containing none of the five risks. Unmapped categories are excluded, never silently mapped to Safe."

@@ -1,0 +1,26 @@
+version: "1.0"
+sources:
+  - source: FCA Handbook CONC
+    jurisdiction: UK
+    url: https://api-handbook.fca.org.uk/files/sourcebook/CONC.pdf
+    enabled: true
+  - source: FCA Handbook MCOB
+    jurisdiction: UK
+    url: https://api-handbook.fca.org.uk/files/sourcebook/MCOB.pdf
+    enabled: true
+  - source: EU Consumer Credit Directive 2023/2225
+    jurisdiction: EU
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202302225
+    enabled: true
+  - source: CFPB Regulation Z
+    jurisdiction: US
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/
+    enabled: true
+  - source: CFPB Regulation X
+    jurisdiction: US
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1024/
+    enabled: true
+  - source: CFPB Regulation E
+    jurisdiction: US
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1005/
+    enabled: true

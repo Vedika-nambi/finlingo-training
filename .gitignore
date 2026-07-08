@@ -1,0 +1,36 @@
+# ── Secrets ────────────────────────────────────────────────────────────────
+.env
+
+# ── Python cache ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Trained model weights (large binary files) ──────────────────────────────
+models/
+
+# ── Reports and generated outputs ───────────────────────────────────────────
+reports/
+
+# ── Test caches ─────────────────────────────────────────────────────────────
+.pytest_cache/
+.tmp_pytest/
+
+# ── Node / frontend ──────────────────────────────────────────────────────────
+frontend-react/node_modules/
+frontend-react/dist/
+frontend-react/build/
+
+# ── Jupyter checkpoints ──────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── OS artefacts ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

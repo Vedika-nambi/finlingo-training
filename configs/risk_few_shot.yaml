@@ -1,0 +1,38 @@
+version: "1.0"
+risk_score_rubric:
+  1: "No material consumer risk identified; ordinary administrative wording or explicitly safe clause."
+  2: "Low risk: clearly disclosed, limited impact, and easy for the consumer to avoid or remedy."
+  3: "Moderate risk: meaningful obligation, cost, or ambiguity requiring careful review."
+  4: "High risk: substantial financial/privacy/legal impact, difficult opt-out, or significant penalty."
+  5: "Severe risk: uncapped/broad waiver, major hidden cost, immediate harsh penalty, or highly consequential data use."
+examples:
+  - clause: "This agreement renews for another year unless the customer gives written notice at least 60 days before expiry."
+    risk_label: "Auto-Renewal"
+    risk_score: 4
+    secondary_risk_labels: []
+    explanation: "The contract renews automatically and requires advance notice to stop renewal."
+  - clause: "A monthly administration charge may be added to the account in accordance with the current tariff."
+    risk_label: "Hidden Fee"
+    risk_score: 3
+    secondary_risk_labels: []
+    explanation: "The clause permits an additional recurring charge whose amount is not stated in the clause."
+  - clause: "The provider is not liable for indirect loss and the customer indemnifies the provider against third-party claims."
+    risk_label: "Liability Waiver"
+    risk_score: 5
+    secondary_risk_labels: []
+    explanation: "The provider limits its liability and transfers third-party claim risk to the customer."
+  - clause: "We may share personal information with affiliates and service providers for analytics and marketing."
+    risk_label: "Data Sharing"
+    risk_score: 4
+    secondary_risk_labels: []
+    explanation: "Personal information may be shared with other organisations for analytics and marketing."
+  - clause: "A late payment charge of €25 applies when an instalment remains unpaid for more than ten days."
+    risk_label: "Penalty Clause"
+    risk_score: 3
+    secondary_risk_labels: ["Hidden Fee"]
+    explanation: "A fixed charge is imposed when payment is late."
+  - clause: "Statements are available online and the customer may request a paper copy without charge."
+    risk_label: "Safe"
+    risk_score: 1
+    secondary_risk_labels: []
+    explanation: "The clause describes statement delivery and provides a free paper option."
