@@ -56,10 +56,9 @@ class StreamingDatasetRepository:
         revision = self.settings.dataset_revision(dataset_id)
         if revision:
             kwargs["revision"] = revision
-        if dataset_id == self.settings.edgar_dataset and self.settings.edgar_trust_remote_code:
-            # The canonical EDGAR-CORPUS repository uses a dataset loading
-            # script in datasets<4. The script is executed directly from the
-            # named source while examples still remain streaming-only.
+        if dataset_id in {self.settings.cuad_dataset, self.settings.edgar_dataset}:
+            # CUAD and EDGAR-CORPUS use Hugging Face dataset loading scripts.
+            # Trust is enabled only for these explicitly configured sources.
             kwargs["trust_remote_code"] = True
         logger.info("Streaming dataset=%s config=%s split=%s", dataset_id, config, split)
         return load_dataset(**kwargs)
@@ -86,6 +85,9 @@ class StreamingDatasetRepository:
             revision = self.settings.dataset_revision(dataset_id)
             if revision:
                 split_kwargs["revision"] = revision
+            if dataset_id in {self.settings.cuad_dataset, self.settings.edgar_dataset}:
+                # Split inspection must use the same trust setting as loading.
+                split_kwargs["trust_remote_code"] = True
             names = get_dataset_split_names(**split_kwargs)
             self._split_cache[key] = tuple(str(name) for name in names)
         return self._split_cache[key]
